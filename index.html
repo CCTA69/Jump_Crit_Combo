@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jump Crit Combo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Typing battle prototype</p>
+        <h1>Jump Crit Combo</h1>
+        <p>
+          Type the right command at the right time. Every fighter starts with
+          50 HP, and fast combo timing is the difference between a chip hit and
+          a knockout.
+        </p>
+      </section>
+
+      <section class="mode-panel" aria-label="Game modes">
+        <button class="mode-card active" type="button" aria-pressed="true">
+          <span>Player vs Bot</span>
+          <strong>Playable now</strong>
+        </button>
+        <button class="mode-card" type="button" disabled>
+          <span>Player vs Player</span>
+          <strong>Coming next</strong>
+        </button>
+      </section>
+
+      <section class="arena" aria-live="polite">
+        <article class="fighter-card" id="playerCard">
+          <div class="fighter-heading">
+            <div>
+              <p class="label">Player</p>
+              <h2>You</h2>
+            </div>
+            <p class="hp-readout"><span id="playerHp">50</span>/50 HP</p>
+          </div>
+          <div class="health-bar" aria-label="Player health">
+            <div id="playerHealthFill"></div>
+          </div>
+          <div class="status-row" id="playerStatuses"></div>
+        </article>
+
+        <div class="versus">VS</div>
+
+        <article class="fighter-card bot" id="botCard">
+          <div class="fighter-heading">
+            <div>
+              <p class="label">Bot</p>
+              <h2>Combo Bot</h2>
+            </div>
+            <p class="hp-readout"><span id="botHp">50</span>/50 HP</p>
+          </div>
+          <div class="health-bar" aria-label="Bot health">
+            <div id="botHealthFill"></div>
+          </div>
+          <div class="status-row" id="botStatuses"></div>
+        </article>
+      </section>
+
+      <section class="controls">
+        <form id="commandForm" autocomplete="off">
+          <label for="commandInput">Type a command</label>
+          <div class="input-row">
+            <input
+              id="commandInput"
+              name="command"
+              type="text"
+              placeholder="crit, combo, crit combo, shield, stun, banana"
+              spellcheck="false"
+            />
+            <button type="submit">Cast</button>
+          </div>
+          <p class="hint" id="inputHint">
+            Start with <strong>crit</strong> or <strong>stun</strong>, then land
+            combo commands inside the 1.5s combo window.
+          </p>
+        </form>
+
+        <div class="round-actions">
+          <button id="startButton" type="button">Start match</button>
+          <button id="resetButton" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="rules">
+        <h2>Command rules</h2>
+        <div class="rule-grid">
+          <article>
+            <h3>crit</h3>
+            <p>Deals 2 damage and opens a 1.5s combo window.</p>
+          </article>
+          <article>
+            <h3>combo</h3>
+            <p>Only works during a combo window. Deals 1 damage and refreshes the window.</p>
+          </article>
+          <article>
+            <h3>crit combo</h3>
+            <p>Only works during a combo window. Deals 4 damage and refreshes the window.</p>
+          </article>
+          <article>
+            <h3>shield</h3>
+            <p>Blocks damage until you attack or get stunned. It cannot be used while disabled.</p>
+          </article>
+          <article>
+            <h3>stun</h3>
+            <p>Breaks shield, disables shield for 4s, stops typing for 1.5s, and opens your combo window.</p>
+          </article>
+          <article>
+            <h3>banana</h3>
+            <p>Heals 10 HP, up to 50 HP. You can heal without dropping shield.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="log-panel">
+        <div class="log-heading">
+          <h2>Battle log</h2>
+          <button id="clearLogButton" type="button">Clear log</button>
+        </div>
+        <ol id="battleLog"></ol>
+      </section>
+    </main>
+
+    <script src="game.js" defer></script>
+  </body>
+</html>
