@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jump · Crit · Combo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <!-- ============ MENU SCREEN ============ -->
+      <section id="menu-screen" class="screen active">
+        <div class="title-block">
+          <h1 class="title">JUMP <span class="accent">·</span> CRIT <span class="accent">·</span> COMBO</h1>
+          <p class="subtitle">A typing duel. Strike fast, chain combos, shield smart.</p>
+        </div>
+
+        <div class="menu-card">
+          <h2>Choose a mode</h2>
+          <div class="mode-buttons">
+            <button class="btn primary" data-mode="bot">Player vs Bot</button>
+            <button class="btn primary" data-mode="pvp">Local Player vs Player</button>
+          </div>
+
+          <div class="mode-options" id="bot-options">
+            <h3>Bot difficulty</h3>
+            <div class="seg">
+              <button class="seg-btn active" data-diff="easy">Easy</button>
+              <button class="seg-btn" data-diff="normal">Normal</button>
+              <button class="seg-btn" data-diff="hard">Hard</button>
+            </div>
+          </div>
+
+          <button id="start-btn" class="btn cta">Start Match</button>
+        </div>
+
+        <details class="rules">
+          <summary>How to play</summary>
+          <div class="rules-grid">
+            <div><span class="cmd">crit</span><span>2 damage. Opens a <b>1.5s combo window</b>.</span></div>
+            <div><span class="cmd">combo</span><span>1 damage. Only works inside your combo window. Refreshes it.</span></div>
+            <div><span class="cmd">crit (during combo)</span><span>"Crit combo" — <b>4 damage</b> and refreshes the window.</span></div>
+            <div><span class="cmd">shield</span><span>Blocks attacks. Drops the moment you attack.</span></div>
+            <div><span class="cmd">stun</span><span>Bypasses shield, disables opponent's shield for 4s and locks their typing for 1.5s. You keep your combo window. <i>8s cooldown.</i></span></div>
+            <div><span class="cmd">banana</span><span>Heal 10. Works while you're shielded. <i>4s cooldown.</i></span></div>
+            <div class="full"><span class="note">Type a command and press <kbd>Enter</kbd> or <kbd>Space</kbd>. Or just complete the word and it fires automatically.</span></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ============ GAME SCREEN ============ -->
+      <section id="game-screen" class="screen">
+        <header class="game-header">
+          <button id="quit-btn" class="btn ghost">← Quit</button>
+          <div class="round-info"><span id="mode-label">Player vs Bot</span></div>
+          <button id="restart-btn" class="btn ghost">Restart</button>
+        </header>
+
+        <div class="arena">
+          <!-- PLAYER 1 PANEL -->
+          <div class="player-panel" id="p1-panel">
+            <div class="player-name" id="p1-name">You</div>
+            <div class="hp-bar">
+              <div class="hp-fill" id="p1-hp-fill"></div>
+              <div class="hp-text"><span id="p1-hp">50</span> / 50</div>
+            </div>
+            <div class="status-row" id="p1-status">
+              <span class="status-pill hidden" data-status="shield">SHIELD</span>
+              <span class="status-pill hidden" data-status="combo">COMBO <span class="combo-timer"></span></span>
+              <span class="status-pill hidden" data-status="stun">STUNNED</span>
+              <span class="status-pill hidden" data-status="shield-off">SHIELD DISABLED</span>
+            </div>
+            <div class="cooldowns">
+              <div class="cd"><span>banana</span><div class="cd-bar"><div class="cd-fill" id="p1-cd-banana"></div></div></div>
+              <div class="cd"><span>stun</span><div class="cd-bar"><div class="cd-fill" id="p1-cd-stun"></div></div></div>
+            </div>
+          </div>
+
+          <div class="vs">VS</div>
+
+          <!-- PLAYER 2 PANEL -->
+          <div class="player-panel mirror" id="p2-panel">
+            <div class="player-name" id="p2-name">Bot</div>
+            <div class="hp-bar">
+              <div class="hp-fill enemy" id="p2-hp-fill"></div>
+              <div class="hp-text"><span id="p2-hp">50</span> / 50</div>
+            </div>
+            <div class="status-row" id="p2-status">
+              <span class="status-pill hidden" data-status="shield">SHIELD</span>
+              <span class="status-pill hidden" data-status="combo">COMBO <span class="combo-timer"></span></span>
+              <span class="status-pill hidden" data-status="stun">STUNNED</span>
+              <span class="status-pill hidden" data-status="shield-off">SHIELD DISABLED</span>
+            </div>
+            <div class="cooldowns">
+              <div class="cd"><span>banana</span><div class="cd-bar"><div class="cd-fill" id="p2-cd-banana"></div></div></div>
+              <div class="cd"><span>stun</span><div class="cd-bar"><div class="cd-fill" id="p2-cd-stun"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="log-and-input">
+          <div class="log" id="log" aria-live="polite"></div>
+
+          <div class="input-area">
+            <div class="active-typer" id="active-typer">Your turn</div>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="cmd-input"
+                placeholder="type: crit, combo, shield, stun, banana"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+              />
+              <div class="hint" id="hint"></div>
+            </div>
+            <div class="word-bar">
+              <span class="word">crit</span>
+              <span class="word">combo</span>
+              <span class="word">shield</span>
+              <span class="word">stun</span>
+              <span class="word">banana</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME OVER OVERLAY -->
+        <div id="overlay" class="overlay hidden">
+          <div class="overlay-card">
+            <h2 id="overlay-title">Victory!</h2>
+            <p id="overlay-sub">You won the duel.</p>
+            <div class="overlay-buttons">
+              <button id="overlay-rematch" class="btn primary">Rematch</button>
+              <button id="overlay-menu" class="btn ghost">Main Menu</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
