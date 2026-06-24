@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jump Crit Combo - Typing Battle</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>Jump Crit Combo</h1>
+      <p class="subtitle">Typing arena with crits, combos, shields, stuns, and bananas.</p>
+    </header>
+
+    <section class="controls card">
+      <div class="mode-controls">
+        <label for="modeSelect">Game mode</label>
+        <select id="modeSelect">
+          <option value="bot">Player vs Bot</option>
+          <option value="pvp">Player vs Player</option>
+        </select>
+      </div>
+      <button id="resetBtn" type="button">Reset Match</button>
+    </section>
+
+    <section class="arena">
+      <article class="fighter card" id="fighter0">
+        <h2 class="fighter-name" id="name0">Player 1</h2>
+        <p class="hearts">Hearts: <span id="hp0">50</span>/50</p>
+        <div class="status-list" id="status0"></div>
+        <label class="input-label" for="input0">Type your action and press Enter</label>
+        <input id="input0" class="action-input" type="text" autocomplete="off" placeholder="crit, combo, crit combo, shield, stun, banana">
+        <p class="hint">Words: crit | combo | crit combo | shield | stun | banana</p>
+      </article>
+
+      <article class="fighter card" id="fighter1">
+        <h2 class="fighter-name" id="name1">Bot</h2>
+        <p class="hearts">Hearts: <span id="hp1">50</span>/50</p>
+        <div class="status-list" id="status1"></div>
+        <label class="input-label" for="input1">Type your action and press Enter</label>
+        <input id="input1" class="action-input" type="text" autocomplete="off" placeholder="Only used in PvP mode">
+        <p class="hint" id="hint1">In Player vs Bot mode, the bot types automatically.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h3>Battle Log</h3>
+      <ol class="battle-log" id="battleLog"></ol>
+    </section>
+
+    <section class="card rules">
+      <h3>Rules</h3>
+      <ul>
+        <li>Both fighters start at <strong>50 hearts</strong>.</li>
+        <li><code>crit</code> deals <strong>2 damage</strong> and opens a 1.5s combo window.</li>
+        <li><code>combo</code> only works during combo window for <strong>1 damage</strong>, then refreshes another 1.5s window.</li>
+        <li><code>crit combo</code> (or <code>critcombo</code>) works like combo for <strong>4 damage</strong>.</li>
+        <li><code>shield</code> blocks incoming damage until you use another non-banana action.</li>
+        <li><code>stun</code> disables enemy shield for 4s and typing for 1.5s; also opens your combo window.</li>
+        <li><code>banana</code> heals <strong>10 hearts</strong> (up to 50), even while shielding.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
